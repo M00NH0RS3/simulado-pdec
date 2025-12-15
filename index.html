@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="image.png" type="image/png" />
+    <title>Simulado - Proteção e Defesa Civil</title>
+    <meta name="theme-color" content="#38bdf8" />
+
+    <!-- <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then(() => console.log("Service Worker registrado"))
+          .catch((err) => console.error("SW erro:", err));
+      }
+    </script> -->
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #0b1222f2;
+        --muted: #94a3b8;
+        --text: #e5e7eb;
+        --accent: #38bdf8;
+        --ok: #16a34a;
+        --bad: #dc2626;
+        --border: #334155;
+      }
+
+      a:link {
+        text-decoration: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(56, 189, 248, 0.15),
+            transparent
+          ),
+          radial-gradient(
+            1000px 600px at 120% 20%,
+            rgba(34, 197, 94, 0.12),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+        margin: 0;
+      }
+
+      .card {
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .chip {
+        background: #0b1328;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #0a1222;
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 700;
+      }
+
+      .vf {
+        position: sticky;
+        bottom: 10px;
+        margin-top: 20px;
+        width: 100%;
+        max-width: 150px;
+        right: 10px;
+        left: 90%;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, #38bdf8, #34d399);
+        border-color: transparent;
+        color: #001018;
+      }
+
+      .q {
+        padding: 16px;
+        border-top: 1px dashed var(--border);
+      }
+
+      .q-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .q-title {
+        font-weight: 700;
+      }
+
+      .q-body {
+        margin-top: 8px;
+      }
+
+      .alt {
+        display: block;
+        margin: 0.25rem 0;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .alt input {
+        margin-right: 0.5rem;
+      }
+
+      .alt.sel {
+        border-color: #1f2937;
+        background: #0f1a33;
+      }
+
+      .status {
+        margin-top: 8px;
+        font-size: 0.95rem;
+      }
+
+      .status.ok {
+        color: var(--ok);
+      }
+
+      .status.bad {
+        color: var(--bad);
+      }
+
+      .ok-bg {
+        background: rgba(22, 163, 74, 0.12);
+        border: 1px solid rgba(22, 163, 74, 0.35);
+      }
+
+      .bad-bg {
+        background: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.35);
+      }
+
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 12px 0 0;
+      }
+
+      .footer {
+        margin: 24px 0 40px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      details {
+        background: #0b1328;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>📝 Simulado – PDEC (50 questões)</h1>
+        <div class="row">
+          <a
+            class="btn primary"
+            href="https://m00nh0rs3.github.io/simulados-cbmmg-2025/index.html"
+            >Simulados</a
+          >
+          <span id="score" class="chip">Acertos: 0/0</span>
+          <span id="aproveitamento" class="chip">Aproveitamento: 0%</span>
+        </div>
+      </header>
+
+      <section id="exam" class="card panel">
+        <div class="row" style="justify-content: space-between">
+          <strong
+            >Marque suas respostas e clique em <em>Verificar Tudo</em> ao final
+            para obter o resultado.</strong
+          >
+          <details>
+            <summary>Como funciona</summary>
+            <ul>
+              <li>
+                Responda as questões de múltipla escolha e as questões de
+                verdadeiro/falso.
+              </li>
+              <li>
+                Ao verificar, a questão fica
+                <b style="color: var(--ok)">verde</b> se correta,
+                <b style="color: var(--bad)">vermelha</b> se incorreta e mostra
+                a alternativa certa.
+              </li>
+              <li>Você pode <b>exportar</b> um CSV com resultados.</li>
+            </ul>
+          </details>
+          <div class="row">
+            <button id="btnReset" class="btn">Resetar</button>
+            <button id="btnExport" class="btn">Exportar CSV</button>
+            <a class="btn primary" href="resumo.html">Resumo da Matéria</a>
+          </div>
+        </div>
+        <div id="lista"></div>
+        <button id="btnCheckAll" class="btn primary vf">Verificar Tudo</button>
+      </section>
+
+      <p class="footer">&copy; 2025 CFSd - 18 Hotel</p>
+    </div>
+
+    <script>
+      const questoes = [
+        // --- QUESTÕES DE MÚLTIPLA ESCOLHA ---
+
+        // Questão 1
+        {
+          n: 1,
+          enu: "Segundo a conceituação adotada pela ONU (UNDRR), um desastre é caracterizado principalmente por:",
+          alts: [
+            "qualquer evento natural de grande intensidade",
+            "uma grave perturbação que excede a capacidade de resposta local",
+            "fenômenos climáticos extremos recorrentes",
+            "eventos imprevisíveis sem interferência humana",
+          ],
+          correta: "b",
+        },
+
+        // Questão 2
+        {
+          n: 2,
+          enu: "No contexto brasileiro, o desastre é entendido como resultado da combinação entre:",
+          alts: [
+            "evento natural e resposta governamental tardia",
+            "evento adverso e cenário vulnerável",
+            "fenômeno climático e ausência de políticas públicas",
+            "ação humana isolada e dano ambiental",
+          ],
+          correta: "b",
+        },
+
+        // Questão 3
+        {
+          n: 3,
+          enu: "A afirmação 'não existem desastres naturais' baseia-se no entendimento de que:",
+          alts: [
+            "todo desastre é causado exclusivamente pela ação humana",
+            "os eventos naturais não causam danos significativos",
+            "o desastre surge da interação entre ameaça e vulnerabilidade",
+            "os desastres são sempre previsíveis",
+          ],
+          correta: "c",
+        },
+
+        // Questão 4
+        {
+          n: 4,
+          enu: "Qual alternativa apresenta corretamente as cinco fases do ciclo da Proteção e Defesa Civil?",
+          alts: [
+            "prevenção, resposta, reconstrução, mitigação e alerta",
+            "preparação, prevenção, resposta, socorro e recuperação",
+            "prevenção, mitigação, preparação, resposta e recuperação",
+            "mitigação, alerta, resposta, reconstrução e resiliência",
+          ],
+          correta: "c",
+        },
+
+        // Questão 5
+        {
+          n: 5,
+          enu: "A fase do ciclo da PDC que busca reduzir impactos quando o risco já existe é denominada:",
+          alts: ["prevenção", "mitigação", "preparação", "recuperação"],
+          correta: "b",
+        },
+
+        // Questão 6
+        {
+          n: 6,
+          enu: "A preparação no contexto da Proteção e Defesa Civil envolve principalmente:",
+          alts: [
+            "ações estruturais permanentes",
+            "reconstrução de áreas afetadas",
+            "planejamento, capacitação e simulados",
+            "assistência social pós-desastre",
+          ],
+          correta: "c",
+        },
+
+        // Questão 7
+        {
+          n: 7,
+          enu: "No modelo atual de Proteção e Defesa Civil adotado no Brasil, o foco principal é:",
+          alts: [
+            "gestão do desastre",
+            "resposta emergencial",
+            "gestão do risco de desastres",
+            "assistência humanitária",
+          ],
+          correta: "c",
+        },
+
+        // Questão 8
+        {
+          n: 8,
+          enu: "O conceito de resiliência, segundo a ONU, está diretamente relacionado à capacidade de:",
+          alts: [
+            "eliminar totalmente os riscos",
+            "resistir, absorver, adaptar-se e recuperar-se",
+            "responder apenas após o desastre",
+            "transferir riscos para outras regiões",
+          ],
+          correta: "b",
+        },
+
+        // Questão 9
+        {
+          n: 9,
+          enu: "A origem moderna da Defesa Civil está associada historicamente a:",
+          alts: [
+            "enchentes recorrentes na Europa",
+            "epidemias globais do século XX",
+            "bombardeios à população civil na Segunda Guerra Mundial",
+            "catástrofes naturais no pós-guerra",
+          ],
+          correta: "c",
+        },
+
+        // Questão 10
+        {
+          n: 10,
+          enu: "O Civil Defense Service, criado em 1940 na Inglaterra, tinha como principal objetivo:",
+          alts: [
+            "organizar ações militares ofensivas",
+            "proteger infraestruturas estratégicas",
+            "proteger a população civil dos ataques aéreos",
+            "atuar exclusivamente no pós-guerra",
+          ],
+          correta: "c",
+        },
+
+        // Questão 11
+        {
+          n: 11,
+          enu: "Até a década de 1970, a atuação predominante dos órgãos de Defesa Civil era:",
+          alts: [
+            "preventiva",
+            "educacional",
+            "reativa, focada na resposta",
+            "baseada em planejamento urbano",
+          ],
+          correta: "c",
+        },
+
+        // Questão 12
+        {
+          n: 12,
+          enu: "A Década Internacional para a Redução dos Desastres Naturais (1990–1999) foi definida pela:",
+          alts: [
+            "UNESCO",
+            "Assembleia Geral da ONU",
+            "OTAN",
+            "Organização Mundial da Saúde",
+          ],
+          correta: "b",
+        },
+
+        // Questão 13
+        {
+          n: 13,
+          enu: "O Marco de Ação de Hyogo (2005–2015) teve como objetivo central:",
+          alts: [
+            "padronizar respostas emergenciais",
+            "aumentar a resiliência das nações e comunidades",
+            "criar fundos financeiros internacionais",
+            "substituir legislações nacionais",
+          ],
+          correta: "b",
+        },
+
+        // Questão 14
+        {
+          n: 14,
+          enu: "O Marco de Sendai (2015–2030) representa um avanço ao priorizar:",
+          alts: [
+            "a resposta militar aos desastres",
+            "a reconstrução pós-evento",
+            "a prevenção de novos riscos e redução dos existentes",
+            "ações exclusivamente ambientais",
+          ],
+          correta: "c",
+        },
+
+        // Questão 15
+        {
+          n: 15,
+          enu: "Qual das alternativas NÃO corresponde a uma prioridade do Marco de Sendai?",
+          alts: [
+            "compreensão do risco de desastres",
+            "fortalecimento da governança do risco",
+            "eliminação total dos desastres",
+            "investimento na redução do risco",
+          ],
+          correta: "c",
+        },
+
+        // Questão 16
+        {
+          n: 16,
+          enu: "No Brasil, o antecedente direto da Defesa Civil moderna foi:",
+          alts: [
+            "o Sistema Nacional de Defesa Civil",
+            "a Defesa Passiva Antiaérea",
+            "o FUNCAP",
+            "o Ministério do Interior",
+          ],
+          correta: "b",
+        },
+
+        // Questão 17
+        {
+          n: 17,
+          enu: "O Decreto-Lei nº 4.098/42 previa, entre outras medidas, que a população deveria:",
+          alts: [
+            "atuar como voluntária em resgates",
+            "receber instruções e atender aos alarmes",
+            "participar de treinamentos militares",
+            "organizar abrigos permanentes",
+          ],
+          correta: "b",
+        },
+
+        // Questão 18
+        {
+          n: 18,
+          enu: "A grande enchente de 1966 no Sudeste contribuiu para:",
+          alts: [
+            "a extinção da Defesa Civil",
+            "o foco exclusivo em incêndios",
+            "a criação de estruturas estaduais de Defesa Civil",
+            "a federalização do Corpo de Bombeiros",
+          ],
+          correta: "c",
+        },
+
+        // Questão 19
+        {
+          n: 19,
+          enu: "A Lei nº 12.608/2012 instituiu:",
+          alts: [
+            "o SINDEC",
+            "a Política Nacional de Proteção e Defesa Civil",
+            "o FUNCAP",
+            "o GEACAP",
+          ],
+          correta: "b",
+        },
+
+        // Questão 20
+        {
+          n: 20,
+          enu: "Com a Lei nº 12.608/12, o modelo brasileiro de Defesa Civil passou de:",
+          alts: [
+            "preventivo para reativo",
+            "militar para civil",
+            "reativo para preventivo",
+            "centralizado para informal",
+          ],
+          correta: "c",
+        },
+
+        // Questão 21
+        {
+          n: 21,
+          enu: "O SINPDEC caracteriza-se por ser um sistema:",
+          alts: [
+            "fechado e centralizado",
+            "exclusivo do governo federal",
+            "aberto, com participação dos entes federativos e sociedade",
+            "restrito às forças de segurança",
+          ],
+          correta: "c",
+        },
+
+        // Questão 22
+        {
+          n: 22,
+          enu: "Segundo a Constituição Federal de 1988, compete aos Corpos de Bombeiros Militares:",
+          alts: [
+            "apenas o combate a incêndios",
+            "exclusivamente ações de salvamento",
+            "a execução de atividades de Defesa Civil",
+            "a coordenação do SINPDEC",
+          ],
+          correta: "c",
+        },
+
+        // Questão 23
+        {
+          n: 23,
+          enu: "A frase 'Tudo que o CBMMG faz é PDC, mas nem tudo que é PDC o CBMMG faz' indica que:",
+          alts: [
+            "o CBMMG é o único órgão de PDC",
+            "o CBMMG atua apenas na resposta",
+            "a PDC é mais ampla que a atuação do CBMMG",
+            "a PDC depende exclusivamente do CBMMG",
+          ],
+          correta: "c",
+        },
+
+        // Questão 24
+        {
+          n: 24,
+          enu: "A Campanha 'Construindo Cidades Resilientes' da ONU tem como foco principal:",
+          alts: [
+            "resposta emergencial",
+            "governança local e gestão do risco urbano",
+            "ações militares preventivas",
+            "exclusivamente mudanças climáticas",
+          ],
+          correta: "b",
+        },
+
+        // Questão 25
+        {
+          n: 25,
+          enu: "Entre os 10 passos essenciais para cidades resilientes, destaca-se:",
+          alts: [
+            "eliminação total das áreas de risco",
+            "investimento exclusivo em resposta",
+            "planejamento urbano resiliente",
+            "centralização das decisões",
+          ],
+          correta: "c",
+        },
+
+        // Questão 26
+        {
+          n: 26,
+          enu: "A gestão do risco de desastres pressupõe:",
+          alts: [
+            "atuar somente após o evento",
+            "mapear, analisar e reduzir vulnerabilidades",
+            "ignorar riscos de baixa probabilidade",
+            "priorizar ações emergenciais",
+          ],
+          correta: "b",
+        },
+
+        // Questão 27
+        {
+          n: 27,
+          enu: "A principal diferença entre prevenção e mitigação é que:",
+          alts: [
+            "a prevenção atua antes do risco existir",
+            "a mitigação atua quando o risco já está presente",
+            "ambas são sinônimos",
+            "a mitigação ocorre apenas após o desastre",
+          ],
+          correta: "b",
+        },
+
+        // Questão 28
+        {
+          n: 28,
+          enu: "A resposta no ciclo da PDC caracteriza-se por:",
+          alts: [
+            "ações de longo prazo",
+            "medidas estruturais",
+            "ações imediatas de socorro e salvamento",
+            "planejamento preventivo",
+          ],
+          correta: "c",
+        },
+
+        // Questão 29
+        {
+          n: 29,
+          enu: "A recuperação difere da resposta por:",
+          alts: [
+            "ocorrer antes do desastre",
+            "ter foco na reconstrução e retorno à normalidade",
+            "ser exclusivamente assistencial",
+            "não envolver o poder público",
+          ],
+          correta: "b",
+        },
+
+        // Questão 30
+        {
+          n: 30,
+          enu: "O paradigma atual da Proteção e Defesa Civil substituiu o foco:",
+          alts: [
+            "no risco pelo desastre",
+            "no desastre pelo risco",
+            "na resposta pela omissão",
+            "na prevenção pela resposta",
+          ],
+          correta: "b",
+        },
+
+        // Questão 31
+        {
+          n: 31,
+          enu: "No contexto da gestão do risco, a vulnerabilidade refere-se:",
+          alts: [
+            "à probabilidade de ocorrência do evento adverso",
+            "à intensidade do fenômeno natural",
+            "às condições que tornam a população suscetível aos danos",
+            "à capacidade de resposta imediata",
+          ],
+          correta: "c",
+        },
+
+        // Questão 32
+        {
+          n: 32,
+          enu: "O risco de desastre pode ser corretamente entendido como:",
+          alts: [
+            "a soma do evento adverso com a resposta",
+            "a interação entre ameaça, exposição e vulnerabilidade",
+            "a ocorrência certa de um desastre",
+            "um evento exclusivamente natural",
+          ],
+          correta: "b",
+        },
+
+        // Questão 33
+        {
+          n: 33,
+          enu: "A ameaça (hazard), no estudo dos desastres, corresponde:",
+          alts: [
+            "à incapacidade do poder público",
+            "ao evento potencialmente danoso",
+            "às ações humanas irregulares",
+            "à fase de resposta",
+          ],
+          correta: "b",
+        },
+
+        // Questão 34
+        {
+          n: 34,
+          enu: "A exposição, no contexto do risco, está relacionada:",
+          alts: [
+            "à intensidade do fenômeno",
+            "à presença de pessoas, bens e infraestruturas em áreas de risco",
+            "à capacidade de resposta dos órgãos públicos",
+            "à vulnerabilidade social",
+          ],
+          correta: "b",
+        },
+
+        // Questão 35
+        {
+          n: 35,
+          enu: "Uma comunidade com alta capacidade de adaptação e rápida recuperação apresenta elevado nível de:",
+          alts: ["vulnerabilidade", "ameaça", "resiliência", "exposição"],
+          correta: "c",
+        },
+
+        // Questão 36
+        {
+          n: 36,
+          enu: "A adoção de planos de contingência municipais insere-se prioritariamente na fase de:",
+          alts: ["prevenção", "mitigação", "preparação", "recuperação"],
+          correta: "c",
+        },
+
+        // Questão 37
+        {
+          n: 37,
+          enu: "O mapeamento de áreas suscetíveis a deslizamentos é uma ação típica de:",
+          alts: ["resposta", "recuperação", "prevenção", "assistência social"],
+          correta: "c",
+        },
+
+        // Questão 38
+        {
+          n: 38,
+          enu: "A construção de diques e barragens com o objetivo de reduzir impactos caracteriza ação de:",
+          alts: ["prevenção", "mitigação", "preparação", "resposta"],
+          correta: "b",
+        },
+
+        // Questão 39
+        {
+          n: 39,
+          enu: "Durante um desastre, o atendimento às vítimas e o salvamento de pessoas enquadram-se na fase de:",
+          alts: ["preparação", "mitigação", "resposta", "recuperação"],
+          correta: "c",
+        },
+
+        // Questão 40
+        {
+          n: 40,
+          enu: "A reconstrução de moradias em local seguro, após um desastre, exemplifica:",
+          alts: [
+            "retorno ao estado anterior",
+            "ação meramente assistencial",
+            "recuperação com foco em resiliência",
+            "mitigação estrutural",
+          ],
+          correta: "c",
+        },
+
+        // Questão 41
+        {
+          n: 41,
+          enu: "O princípio do 'reconstruir melhor' (Build Back Better) está diretamente associado ao:",
+          alts: [
+            "Marco de Hyogo",
+            "Marco de Sendai",
+            "SINPDEC",
+            "Sistema de Alerta",
+          ],
+          correta: "b",
+        },
+
+        // Questão 42
+        {
+          n: 42,
+          enu: "No âmbito do SINPDEC, a coordenação das ações de Proteção e Defesa Civil é exercida:",
+          alts: [
+            "exclusivamente pela União",
+            "pelos Estados apenas",
+            "de forma integrada entre União, Estados e Municípios",
+            "somente pelos Corpos de Bombeiros",
+          ],
+          correta: "c",
+        },
+
+        // Questão 43
+        {
+          n: 43,
+          enu: "A atuação do CBMMG na Proteção e Defesa Civil caracteriza-se principalmente como:",
+          alts: ["normativa", "fiscalizatória", "executora", "legislativa"],
+          correta: "c",
+        },
+
+        // Questão 44
+        {
+          n: 44,
+          enu: "A participação da comunidade nas ações de Defesa Civil é importante porque:",
+          alts: [
+            "substitui a atuação do poder público",
+            "reduz a necessidade de resposta",
+            "fortalece a percepção do risco e a resiliência local",
+            "elimina completamente os desastres",
+          ],
+          correta: "c",
+        },
+
+        // Questão 45
+        {
+          n: 45,
+          enu: "A educação para redução de riscos de desastres insere-se como estratégia prioritária de:",
+          alts: ["resposta", "recuperação", "prevenção", "assistência"],
+          correta: "c",
+        },
+
+        // Questão 46
+        {
+          n: 46,
+          enu: "Um sistema de alerta precoce eficiente contribui diretamente para:",
+          alts: [
+            "eliminação do risco",
+            "redução de danos humanos",
+            "aumento da vulnerabilidade",
+            "substituição da resposta",
+          ],
+          correta: "b",
+        },
+
+        // Questão 47
+        {
+          n: 47,
+          enu: "No estudo dos desastres, a capacidade refere-se:",
+          alts: [
+            "à intensidade do evento adverso",
+            "à quantidade de recursos financeiros",
+            "à habilidade de resistir, responder e recuperar-se",
+            "à exposição da população",
+          ],
+          correta: "c",
+        },
+
+        // Questão 48
+        {
+          n: 48,
+          enu: "A gestão integrada do risco pressupõe atuação:",
+          alts: [
+            "isolada dos municípios",
+            "centralizada na União",
+            "articulada entre diferentes setores e níveis de governo",
+            "exclusiva dos órgãos de emergência",
+          ],
+          correta: "c",
+        },
+
+        // Questão 49
+        {
+          n: 49,
+          enu: "A Proteção e Defesa Civil moderna compreende que o risco de desastre:",
+          alts: [
+            "é inevitável",
+            "pode ser reduzido com políticas públicas adequadas",
+            "depende apenas de fenômenos naturais",
+            "não pode ser gerenciado",
+          ],
+          correta: "b",
+        },
+
+        // Questão 50
+        {
+          n: 50,
+          enu: "O entendimento atual sobre desastres reforça que a melhor estratégia é:",
+          alts: [
+            "investir majoritariamente na resposta",
+            "priorizar ações reativas",
+            "atuar preventivamente na gestão do risco",
+            "aguardar a ocorrência do evento",
+          ],
+          correta: "c",
+        },
+      ];
+
+      const lista = document.getElementById("lista");
+
+      function render() {
+        lista.innerHTML = "";
+        for (const q of questoes) {
+          const div = document.createElement("div");
+          div.className = "q";
+          div.id = `q${q.n}`;
+          div.innerHTML = `
+                    <div class="q-head">
+                      <div class="q-title"><span class="chip">${q.n}</span> ${q.enu}</div>
+                      <button class="btn" data-action="verificar">Verificar</button>
+
+                    </div>
+                    <div class="q-body" role="group" aria-label="Questão ${q.n}"></div>
+                    <div class="status"></div>
+                  `;
+
+          const body = div.querySelector(".q-body");
+          if (q.vf) {
+            ["V", "F"].forEach((val) => {
+              const label = document.createElement("label");
+              label.className = "alt";
+              label.innerHTML = `<input type="radio" name="q${q.n}" value="${val}"> ${val}`;
+              body.appendChild(label);
+            });
+          } else {
+            const letras = ["a", "b", "c", "d"];
+            q.alts.forEach((txt, idx) => {
+              const letra = letras[idx];
+              const label = document.createElement("label");
+              label.className = "alt";
+              label.innerHTML = `<input type="radio" name="q${q.n}" value="${letra}"> (${letra}) ${txt}`;
+              body.appendChild(label);
+            });
+          }
+          lista.appendChild(div);
+        }
+
+        lista.addEventListener("change", (e) => {
+          const lab = e.target?.closest?.(".alt");
+          if (lab) {
+            const group = lab.parentElement;
+            group
+              .querySelectorAll(".alt")
+              .forEach((x) => x.classList.remove("sel"));
+            lab.classList.add("sel");
+          }
+        });
+
+        lista.addEventListener("click", (e) => {
+          const btn = e.target.closest('button[data-action="verificar"]');
+          if (!btn) return;
+          const card = btn.closest(".q");
+          const n = Number(card.id.replace("q", ""));
+          verificar(n);
+          atualizarPlacar();
+        });
+      }
+
+      function verificar(n) {
+        const q = questoes.find((x) => x.n === n);
+        const card = document.getElementById(`q${n}`);
+        const status = card.querySelector(".status");
+        const marcada = card.querySelector("input:checked");
+        card.classList.remove("ok-bg", "bad-bg");
+        status.className = "status";
+        if (!marcada) {
+          status.textContent = "Não respondida.";
+          return false;
+        }
+        const val = marcada.value.toLowerCase();
+        const ok = (q.vf ? val.toUpperCase() : val) === q.correta;
+        if (ok) {
+          card.classList.add("ok-bg");
+          status.classList.add("ok");
+          status.textContent = "✔ Correto";
+        } else {
+          card.classList.add("bad-bg");
+          status.classList.add("bad");
+          if (q.vf) {
+            status.textContent = `✖ Incorreto. Correto: ${q.correta}`;
+          } else {
+            const letras = ["a", "b", "c", "d"];
+            const idx = letras.indexOf(q.correta);
+            const textoCorreto = q.alts[idx];
+            status.textContent = `✖ Incorreto. Correto: (${q.correta}) ${textoCorreto}`;
+          }
+        }
+        return ok;
+      }
+
+      function verificarTudo() {
+        let withKey = 0,
+          correct = 0;
+        for (const q of questoes) {
+          withKey++;
+          if (verificar(q.n)) correct++;
+        }
+        atualizarPlacar(correct, withKey);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function atualizarPlacar(forceCorrect, forceTotal) {
+        let total = forceTotal ?? questoes.length;
+        let correct =
+          forceCorrect ??
+          Array.from(document.querySelectorAll(".status.ok")).length;
+        document.getElementById(
+          "score"
+        ).textContent = `Acertos: ${correct}/${total}`;
+        const ap = total ? Math.round((correct / total) * 100) : 0;
+        document.getElementById(
+          "aproveitamento"
+        ).textContent = `Aproveitamento: ${ap}%`;
+      }
+
+      function resetar() {
+        document
+          .querySelectorAll('input[type="radio"]')
+          .forEach((i) => (i.checked = false));
+        document
+          .querySelectorAll(".alt")
+          .forEach((l) => l.classList.remove("sel"));
+        document
+          .querySelectorAll(".q")
+          .forEach((c) => c.classList.remove("ok-bg", "bad-bg"));
+        document.querySelectorAll(".status").forEach((s) => {
+          s.className = "status";
+          s.textContent = "";
+        });
+        atualizarPlacar(0, questoes.length);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function exportCSV() {
+        const linhas = [
+          ["#", "Enunciado", "Resposta", "Gabarito", "Resultado"],
+        ];
+        for (const q of questoes) {
+          const card = document.getElementById(`q${q.n}`);
+          const marcada = card.querySelector("input:checked");
+          let resp = marcada ? marcada.value.toUpperCase() : "";
+          let gab = q.vf ? q.correta : q.correta.toUpperCase();
+          let resultado = card.querySelector(".status").classList.contains("ok")
+            ? "Correto"
+            : marcada
+            ? "Incorreto"
+            : "Não respondida";
+          linhas.push([
+            q.n,
+            q.enu.replaceAll("\n", " ").trim(),
+            resp,
+            gab,
+            resultado,
+          ]);
+        }
+        const csv = linhas
+          .map((r) =>
+            r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")
+          )
+          .join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "resultado_simulado_dh.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      // Render e binds iniciais
+      render();
+      atualizarPlacar(0, questoes.length);
+
+      document
+        .getElementById("btnCheckAll")
+        .addEventListener("click", verificarTudo);
+      document.getElementById("btnReset").addEventListener("click", resetar);
+      document.getElementById("btnExport").addEventListener("click", exportCSV);
+    </script>
+  </body>
+</html>

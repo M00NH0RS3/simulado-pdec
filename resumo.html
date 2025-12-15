@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="image.png" type="image/png" />
+    <meta name="theme-color" content="#38bdf8" />
+    <title>Resumo – Proteção e Defesa Civil</title>
+
+    <!-- <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then(() => console.log("Service Worker registrado"))
+          .catch((err) => console.error("SW erro:", err));
+      }
+    </script> -->
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #0b1222f2;
+        --muted: #94a3b8;
+        --text: #e5e7eb;
+        --accent: #38bdf8;
+        --border: #334155;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(56, 189, 248, 0.15),
+            transparent
+          ),
+          radial-gradient(
+            1000px 600px at 120% 20%,
+            rgba(34, 197, 94, 0.12),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      a:link {
+        text-decoration: none;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #0a1222;
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 700;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, #38bdf8, #34d399);
+        border-color: transparent;
+        color: #001018;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: var(--accent);
+        margin-top: 0;
+      }
+
+      ul {
+        margin: 8px 0 10px 20px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      .highlight {
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>📘 Resumo – Proteção e Defesa Civil (PDC)</h1>
+        <div>
+          <a class="btn primary" href="#">Simulado – PDC</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Conceito de Desastre</h2>
+        <p>
+          <span class="highlight">Desastre</span> é uma grave perturbação do
+          funcionamento de uma comunidade, causada por evento adverso natural ou
+          antrópico, que gera danos humanos, materiais, ambientais e econômicos,
+          excedendo a capacidade local de resposta.
+        </p>
+        <ul>
+          <li>
+            Não existem <span class="highlight">desastres naturais</span>, e sim
+            eventos naturais atuando sobre cenários vulneráveis.
+          </li>
+          <li>
+            O desastre surge da interação entre ameaça, exposição e
+            vulnerabilidade.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Proteção e Defesa Civil</h2>
+        <p>
+          A Proteção e Defesa Civil consiste no conjunto de ações voltadas à
+          <strong
+            >prevenção, mitigação, preparação, resposta e recuperação</strong
+          >
+          frente aos desastres.
+        </p>
+        <ul>
+          <li>
+            Modelo atual: <span class="highlight">gestão do risco</span>, e não
+            apenas gestão do desastre.
+          </li>
+          <li>Envolve poder público, iniciativa privada e comunidade.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Ciclo da Proteção e Defesa Civil</h2>
+        <ul>
+          <li>
+            <span class="highlight">Prevenção:</span> evitar a ocorrência do
+            desastre.
+          </li>
+          <li>
+            <span class="highlight">Mitigação:</span> reduzir impactos quando o
+            risco existe.
+          </li>
+          <li>
+            <span class="highlight">Preparação:</span> planejamento, capacitação
+            e simulados.
+          </li>
+          <li>
+            <span class="highlight">Resposta:</span> ações imediatas de socorro
+            e salvamento.
+          </li>
+          <li>
+            <span class="highlight">Recuperação:</span> reconstrução e retorno à
+            normalidade.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Resiliência</h2>
+        <p>
+          <span class="highlight">Resiliência</span> é a capacidade da
+          comunidade resistir, absorver, adaptar-se e recuperar-se dos efeitos
+          de um desastre, retornando em melhores condições.
+        </p>
+        <ul>
+          <li>Conceito central nas políticas modernas de Defesa Civil.</li>
+          <li>Relaciona-se ao princípio do “reconstruir melhor”.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Origem e Evolução da Defesa Civil</h2>
+        <ul>
+          <li>Segunda Guerra Mundial: proteção da população civil.</li>
+          <li>1940: criação do Civil Defense Service (Inglaterra).</li>
+          <li>
+            Década de 1990: mudança do foco reativo para a redução do risco.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>6. Marcos Internacionais</h2>
+        <ul>
+          <li>
+            <span class="highlight">Hyogo (2005–2015):</span> fortalecimento da
+            resiliência.
+          </li>
+          <li>
+            <span class="highlight">Sendai (2015–2030):</span> prevenção de
+            novos riscos e redução dos existentes.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>7. Defesa Civil no Brasil</h2>
+        <ul>
+          <li>1942: Defesa Passiva Antiaérea.</li>
+          <li>1988: criação do SINDEC.</li>
+          <li>
+            <span class="highlight">Lei nº 12.608/2012:</span> institui a
+            Política Nacional de Proteção e Defesa Civil e o SINPDEC.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>8. Papel do Corpo de Bombeiros</h2>
+        <p>
+          O Corpo de Bombeiros Militar atua como
+          <span class="highlight">executor</span> das ações de Proteção e Defesa
+          Civil, especialmente nas fases de preparação e resposta.
+        </p>
+        <ul>
+          <li>
+            Tudo que o CBMMG faz é PDC, mas nem tudo que é PDC é atribuição do
+            CBMMG.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>9. Pontos-Chave para Prova</h2>
+        <ul>
+          <li>Foco atual: gestão do risco.</li>
+          <li>Ciclo completo da Defesa Civil.</li>
+          <li>Lei 12.608/2012 como marco legal.</li>
+          <li>Resiliência e reconstrução melhor.</li>
+          <li>Papel integrado dos entes federativos.</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
